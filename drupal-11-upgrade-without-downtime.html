@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self' https://gc.zgo.at; connect-src https://liftpatch.goatcounter.com; img-src 'self' data:">
+<title>Drupal 10 to 11 upgrade without downtime: a safe deployment plan | Liftpatch</title>
+<meta name="description" content="How to move a live Drupal 10 site to Drupal 11 with little or no downtime: staging copy, database snapshot, config import, deploy order and rollback. Includes a note for Drupal Commerce stores.">
+<link rel="canonical" href="https://beingrealfrank.github.io/liftpatch/drupal-11-upgrade-without-downtime.html"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Drupal 10 to 11 upgrade without downtime: a safe deployment plan","datePublished":"2026-12-19","author":{"@type":"Organization","name":"Liftpatch"},"mainEntityOfPage":"https://beingrealfrank.github.io/liftpatch/drupal-11-upgrade-without-downtime.html"}</script></head><body>
+<header class="top"><a class="brand" href="./">Liftpatch</a><nav><a href="./#scan">Scan</a><a href="./#pricing">Pricing</a><a href="modules/">Module atlas</a><a href="drupal-10-end-of-life.html">Drupal 10 EOL guide</a></nav></header>
+<main>
+<p class="deadline">Drupal 10 security support <strong>ended December 9, 2026</strong>.</p>
+<h1>Upgrading Drupal 10 to 11 without downtime</h1>
+<p class="lede">Most of a Drupal 10 to 11 upgrade happens on a copy of the site. Production only sees a normal deploy: new code, <code>drush updatedb</code>, config import, cache rebuild. Done in that order with a rollback ready, the live window is usually minutes.</p>
+<h2>1. Do the work on a branch and a staging copy</h2>
+<p>Clone production code and a recent database snapshot into staging (or a local container). Make every change there: contrib updates, custom-code fixes, core. Nothing below touches the live site until step 4.</p>
+<h2>2. Get everything compatible while still on Drupal 10</h2>
+<p>Update contrib to releases that support both 10 and 11, fix deprecated custom code, and replace modules that have no Drupal 11 release. Deploy these changes to production first, as an ordinary release. That shrinks the final core jump to one small step. <a href="./#scan">The free scanner</a> lists what is ready and what blocks you.</p>
+<h2>3. Rehearse the core update on staging</h2>
+<pre><code>composer require drupal/core-recommended:^11.4 drupal/core-composer-scaffold:^11.4 drupal/core-project-message:^11.4 --update-with-all-dependencies
+drush updatedb -y
+drush config:import -y
+drush cache:rebuild</code></pre>
+<p>Time each command. Click through key pages, logins, forms, search and anything that sends email. Check <code>/admin/reports/status</code> and the log for errors. Confirm the PHP version matches what Drupal 11 requires (<a href="drupal-11-requirements.html">requirements</a>).</p>
+<h2>4. Deploy</h2>
+<ol>
+<li>Take a database backup and note the current git tag.</li>
+<li>Optionally enable maintenance mode for the few minutes the database update runs (<code>drush state:set system.maintenance_mode 1</code>). This is the only part that is visible to visitors.</li>
+<li>Deploy the code, run <code>drush updatedb -y</code>, <code>drush config:import -y</code> and <code>drush cache:rebuild</code>, then turn maintenance mode off.</li>
+<li>Smoke-test the same pages you checked on staging.</li>
+</ol>
+<h2>5. Rollback plan</h2>
+<p>If something fails, redeploy the previous tag and restore the backup taken in step 4. Rehearse this on staging too; a rollback you have never run is a guess.</p>
+<h2>Drupal Commerce stores</h2>
+<p>Carts and orders change while you work. Freeze or avoid deploying during peak hours, run the staging rehearsal against a fresh copy of the database, and check checkout end to end with your payment gateway in test mode (see the <a href="modules/commerce.html">Commerce</a>, <a href="modules/commerce_stripe.html">Stripe</a> and <a href="modules/commerce_paypal.html">PayPal</a> module pages for Drupal 11 versions). Take the backup immediately before deploying so no orders are lost on rollback.</p>
+<h2>If you would rather not do this yourself</h2>
+<p>Liftpatch does fixed-price Drupal 10 to 11 upgrades delivered as a pull request to your repository, with Upgrade Status and PHPStan output and your test log attached, so your own deploy process stays in control. See <a href="drupal-11-upgrade-cost.html">costs</a> and <a href="how-long-does-a-drupal-11-upgrade-take.html">timelines</a>.</p>
+<p class="cta"><a class="primary big" href="./#scan">Scan your composer.lock: free, in your browser, fixed quote in 30 seconds</a></p>
+<p class="hint">Related: <a href="drupal-10-end-of-life.html">Drupal 10 end-of-life guide</a> &middot; <a href="still-on-drupal-10-after-end-of-life.html">Still on Drupal 10?</a> &middot; <a href="modules/">Module atlas</a>. Liftpatch is independent and not affiliated with the Drupal Association. Drupal is a registered trademark of Dries Buytaert.</p>
+</main>
+<footer><p><a href="terms.html">Terms &amp; privacy</a></p></footer>
+<script data-goatcounter="https://liftpatch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
