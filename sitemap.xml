@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://beingrealfrank.github.io/liftpatch/</loc><lastmod>2026-11-14</lastmod></url>
-<url><loc>https://beingrealfrank.github.io/liftpatch/drupal-10-end-of-life.html</loc><lastmod>2026-11-16</lastmod></url>
+<url><loc>https://beingrealfrank.github.io/liftpatch/drupal-10-end-of-life.html</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://beingrealfrank.github.io/liftpatch/drupal-11-upgrade-cost.html</loc><lastmod>2026-11-16</lastmod></url>
 <url><loc>https://beingrealfrank.github.io/liftpatch/drupal-11-requirements.html</loc><lastmod>2026-11-16</lastmod></url>
 <url><loc>https://beingrealfrank.github.io/liftpatch/drupal-11-composer-errors.html</loc><lastmod>2026-11-16</lastmod></url>
@@ -230,4 +230,5 @@
 <url><loc>https://beingrealfrank.github.io/liftpatch/modules/workbench_moderation.html</loc><lastmod>2026-11-14</lastmod></url>
 <url><loc>https://beingrealfrank.github.io/liftpatch/modules/xmlsitemap.html</loc><lastmod>2026-11-14</lastmod></url>
 <url><loc>https://beingrealfrank.github.io/liftpatch/modules/yoast_seo.html</loc><lastmod>2026-11-14</lastmod></url>
+<url><loc>https://beingrealfrank.github.io/liftpatch/still-on-drupal-10-after-end-of-life.html</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>

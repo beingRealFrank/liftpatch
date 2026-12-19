@@ -7,7 +7,7 @@
 
   // deadline countdown
   const days = Math.ceil((Date.UTC(2026, 11, 9) - Date.now()) / 864e5);
-  if (days > 0) $('#deadline').innerHTML = `Drupal 10 security support ends <strong>December 9, 2026</strong>, ${days} day${days === 1 ? '' : 's'} from now.`;
+  if (days > 0) $('#deadline').innerHTML = `Drupal 10 security support ended <strong>December 9, 2026</strong>, ${days} day${days === 1 ? '' : 's'} from now.`;
   else $('#deadline').innerHTML = 'Drupal 10 reached end of life on <strong>December 9, 2026</strong>. It no longer gets security releases.';
 
   // removed core modules checkboxes

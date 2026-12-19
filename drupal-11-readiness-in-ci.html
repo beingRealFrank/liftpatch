@@ -6,11 +6,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Check Drupal 11 readiness in CI with a GitHub Action","datePublished":"2026-11-16","author":{"@type":"Organization","name":"Liftpatch"},"mainEntityOfPage":"https://beingrealfrank.github.io/liftpatch/drupal-11-readiness-in-ci.html"}</script></head><body>
 <header class="top"><a class="brand" href="./">Liftpatch</a><nav><a href="./#scan">Scan</a><a href="./#pricing">Pricing</a><a href="modules/">Module atlas</a><a href="drupal-10-end-of-life.html">Drupal 10 EOL guide</a></nav></header>
 <main>
-<p class="deadline">Drupal 10 security support ends <strong>December 9, 2026</strong>.</p>
+<p class="deadline">Drupal 10 security support ended <strong>December 9, 2026</strong>.</p>
 
 
 <h1>Check Drupal 11 readiness in CI</h1>
-<p class="lede">You can have your pipeline tell you which Drupal modules block Drupal 11, every time <code>composer.lock</code> changes. The free <a href="https://github.com/beingRealFrank/liftpatch-scan">liftpatch-scan</a> tool reads your lock file, checks each project against drupal.org release data and prints a report. Drupal 10 security support ends December 9, 2026, so a standing check is cheap insurance.</p>
+<p class="lede">You can have your pipeline tell you which Drupal modules block Drupal 11, every time <code>composer.lock</code> changes. The free <a href="https://github.com/beingRealFrank/liftpatch-scan">liftpatch-scan</a> tool reads your lock file, checks each project against drupal.org release data and prints a report. Drupal 10 security support ended December 9, 2026, so a standing check is cheap insurance.</p>
 <h2>One command</h2>
 <pre><code>npx github:beingRealFrank/liftpatch-scan composer.lock</code></pre>
 <p>Add <code>--json</code> for machine-readable output or <code>--fail-on-blockers</code> to exit with an error when a project has no Drupal 11 release.</p>

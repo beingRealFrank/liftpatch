@@ -1,17 +1,17 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self' https://gc.zgo.at; connect-src https://liftpatch.goatcounter.com; img-src 'self' data:">
-<title>Drupal 10 end of life (December 9, 2026): what to do | Liftpatch</title>
-<meta name="description" content="Drupal 10 security support ends December 9, 2026. The dates, your three options, the exact commands to upgrade to Drupal 11, and when to pay for it.">
+<title>Drupal 10 is end of life (December 9, 2026): what to do now | Liftpatch</title>
+<meta name="description" content="Drupal 10 security support ended December 9, 2026. The dates, your three options, the exact commands to upgrade to Drupal 11, and when to pay for it.">
 <link rel="canonical" href="https://beingrealfrank.github.io/liftpatch/drupal-10-end-of-life.html"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
 <header class="top"><a class="brand" href="./">Liftpatch</a><nav><a href="./#scan">Scan</a><a href="./#pricing">Pricing</a><a href="modules/">Module atlas</a></nav></header>
 <main>
-<h1>Drupal 10 end of life: what to do before December 9, 2026</h1>
-<p class="lede">Drupal 10 stops receiving security releases on <strong>December 9, 2026</strong>. This page sets out the dates, the three realistic options, the commands for a self-upgrade, and when it makes sense to pay someone. It is written for the person who owns the site and has to decide this month.</p>
+<h1>Drupal 10 end of life: what to do now that it has ended (December 9, 2026)</h1>
+<p class="lede">Drupal 10 stopped receiving security releases on <strong>December 9, 2026</strong>. This page sets out the dates, the three realistic options, the commands for a self-upgrade, and when it makes sense to pay someone. It is written for the person who owns a site still on Drupal 10 and has to decide now.</p>
 
 <h2>The dates that matter</h2>
 <p>The official schedule is on drupal.org's <a href="https://www.drupal.org/node/2383987">core release schedule</a>. Read it directly, because dates have moved before. As of this writing:</p>
 <ul>
-<li><strong>Drupal 10 reaches end of life on December 9, 2026.</strong> After that there are no further Drupal 10 releases, including security releases. 10.6 is the last Drupal 10 minor version. <a href="https://www.thedroptimes.com/node/66487">The Drop Times covered the announcement</a>, and <a href="https://endoflife.date/drupal">endoflife.date</a> tracks every branch in one table.</li>
+<li><strong>Drupal 10 reached end of life on December 9, 2026.</strong> There are no further Drupal 10 releases, including security releases. 10.6 is the last Drupal 10 minor version. <a href="https://www.thedroptimes.com/node/66487">The Drop Times covered the announcement</a>, and <a href="https://endoflife.date/drupal">endoflife.date</a> tracks every branch in one table.</li>
 <li><strong>Drupal 11.3 and 10.6 lose security support in the same release window</strong> (the week of December 7, 2026, when 11.5 and 12.0 are scheduled). That has a practical consequence: if you are going to upgrade, aim for Drupal 11.4 or later, not 11.3. Landing on 11.3 would put you on a branch that ends within weeks of Drupal 10.</li>
 <li><strong>Drupal 11.4 security support runs into 2027</strong> according to the drupal.org schedule. Some third-party trackers show a different end date for 11.4, so use drupal.org as the source of truth.</li>
 </ul>
@@ -75,7 +75,7 @@ drush updatedb -y &amp;&amp; drush cache:rebuild</code></pre>
 <li><strong>CKEditor 4 still in use.</strong> Drupal 10 already moved editors to CKEditor 5. Sites with old text formats or custom CKEditor plugins need that migration done before Drupal 11.</li>
 <li><strong>One abandoned module blocks everything.</strong> Composer will refuse the core update until every package allows Drupal 11. Find these in step 2, not at deploy time.</li>
 <li><strong>Custom themes built on removed base themes.</strong> These need a real fix, not a patch.</li>
-<li><strong>Waiting until December.</strong> Every agency and freelancer has the same deadline. Capacity gets scarce and quotes rise as the date approaches, so the cheapest week to start is this one.</li>
+<li><strong>Waiting longer.</strong> Every agency and freelancer has the same backlog. Capacity gets scarce and quotes rise, so the cheapest week to start is this one.</li>
 </ul>
 
 <h2>When paying someone makes sense</h2>
@@ -89,7 +89,7 @@ drush updatedb -y &amp;&amp; drush cache:rebuild</code></pre>
 <li>Run Upgrade Status or the scanner. How many projects have no Drupal 11 release?</li>
 <li>Do you have custom modules or themes? How large?</li>
 <li>Is there a test suite or a staging site you trust?</li>
-<li>Can your team finish before December 9, with margin for review? If not, buy it or buy time with a written extended-support commitment.</li>
+<li>Can your team finish the upgrade soon, with margin for review? If not, buy it or buy time with a written extended-support commitment.</li>
 </ol>
 <p class="hint">Liftpatch is independent and not affiliated with the Drupal Association. Drupal is a registered trademark of Dries Buytaert. Dates were checked against the sources linked above on 2026-11-16; confirm them before you commit to a plan.</p>
 </main>

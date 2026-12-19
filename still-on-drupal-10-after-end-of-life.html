@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self' https://gc.zgo.at; connect-src https://liftpatch.goatcounter.com; img-src 'self' data:">
+<title>Still on Drupal 10 after end of life? What the risk is and what to do this week | Liftpatch</title>
+<meta name="description" content="Drupal 10 stopped getting security releases on December 9, 2026. What that means for a live site, the fastest safe path to Drupal 11, and when to hire it out.">
+<link rel="canonical" href="https://beingrealfrank.github.io/liftpatch/still-on-drupal-10-after-end-of-life.html"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Still on Drupal 10 after end of life? What the risk is and what to do this week","datePublished":"2026-12-19","author":{"@type":"Organization","name":"Liftpatch"},"mainEntityOfPage":"https://beingrealfrank.github.io/liftpatch/still-on-drupal-10-after-end-of-life.html"}</script></head><body>
+<header class="top"><a class="brand" href="./">Liftpatch</a><nav><a href="./#scan">Scan</a><a href="./#pricing">Pricing</a><a href="modules/">Module atlas</a><a href="drupal-10-end-of-life.html">Drupal 10 EOL guide</a></nav></header>
+<main>
+<p class="deadline">Drupal 10 security support <strong>ended December 9, 2026</strong>.</p>
+<h1>Still on Drupal 10 after end of life? What to do this week</h1>
+<p class="lede">If your site is still on Drupal 10, nothing breaks overnight. What changed is that new core security fixes now arrive only for Drupal 11 (and 12). A vulnerability disclosed from here on is public knowledge that your site will not get a patch for. The longer you wait, the larger that gap gets.</p>
+<h2>How serious is it?</h2>
+<ul>
+<li><strong>Core:</strong> no more Drupal 10 security releases. Contributed modules usually drop Drupal 10 support in their next major release as well.</li>
+<li><strong>Exposure:</strong> sites with logins, forms, payments or personal data matter most. A brochure site behind a CDN is lower risk, but it is still unpatched.</li>
+<li><strong>Compliance:</strong> some contracts, insurers and audits require supported software. Check yours.</li>
+</ul>
+<h2>The fastest safe path</h2>
+<ol>
+<li><strong>Measure.</strong> Paste your <code>composer.lock</code> into the <a href="./#scan">free scanner</a> (it runs in your browser; nothing is uploaded). It lists every contrib module that already supports Drupal 11, which version to move to, and what blocks you.</li>
+<li><strong>Update contrib while still on Drupal 10.</strong> Most modules have a release that supports both. <code>composer outdated "drupal/*"</code> shows them. See <a href="drupal-11-composer-errors.html">fixing Composer blockers</a>.</li>
+<li><strong>Fix custom code.</strong> Run Upgrade Status and Drupal Rector; <a href="drupal-10-end-of-life.html">commands here</a>.</li>
+<li><strong>Move core to 11.4 or later</strong> on a branch, test, then deploy.</li>
+</ol>
+<h2>If you cannot do it this week</h2>
+<p>Reduce exposure while you plan: keep contrib current, put a WAF or CDN in front, remove unused modules and accounts, and make sure backups restore. Then book the upgrade rather than leaving it open-ended.</p>
+<h2>When to hire it out</h2>
+<p>Hire it out if you have custom modules or a theme with deprecated code, no staging environment, or no one to review the diff. Liftpatch does fixed-price Drupal 10 to 11 upgrades delivered as a pull request to your repository, with the Upgrade Status and PHPStan output and your test log attached. The scanner shows your price before you talk to anyone. See <a href="drupal-11-upgrade-cost.html">what upgrades cost</a> and <a href="how-long-does-a-drupal-11-upgrade-take.html">how long they take</a>.</p>
+<p class="cta"><a class="primary big" href="./#scan">Scan your composer.lock: free, in your browser, fixed quote in 30 seconds</a></p>
+<p class="hint">Related: <a href="drupal-10-end-of-life.html">Drupal 10 end-of-life guide</a> &middot; <a href="drupal-11-requirements.html">Requirements</a> &middot; <a href="modules/">Module atlas</a>. Liftpatch is independent and not affiliated with the Drupal Association. Drupal is a registered trademark of Dries Buytaert.</p>
+</main>
+<footer><p><a href="terms.html">Terms &amp; privacy</a></p></footer>
+<script data-goatcounter="https://liftpatch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
